@@ -1,0 +1,64 @@
+Package: git-man
+Architecture: all
+Version: 1:2.54.1-0emergy1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: git
+Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+Installed-Size: 2387
+Filename: pool/main/g/git/git-man_2.54.1-0emergy1_all.deb
+Size: 2343664
+MD5sum: 07f2a3d316dc4e82b54648e6b1e3ee89
+SHA1: 991029c95c42ea71d7859781e41188f865d583e7
+SHA256: 9a7759278030f81242fd28a438ca16dd2cd19c7e300d1fd7f136e3567f462a9a
+SHA512: cba70ab73ca4571a63772581438f0db26eee4cd4b615fe41dc7a3a2c6d9e85008172b4ba0f9cddc4c8ce776c2fd9852f325c99319bf4ca60a6cd2399c2cf518c
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system (manual pages)
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides reference documentation for use by the 'man'
+ utility and the 'git help' command.
+
+Package: git
+Architecture: amd64
+Version: 1:2.54.1-0emergy1
+Multi-Arch: foreign
+Priority: optional
+Section: vcs
+Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+Installed-Size: 53158
+Provides: git-completion, git-core
+Depends: libc6 (>= 2.42), libcurl4-gnutls (>= 8.20.0-3~), libexpat1 (>= 2.0.1), libpcre2-8-0 (>= 10.47), zlib1g (>= 1:1.2.2), perl, liberror-perl, git-man (>> 1:2.54.1), git-man (<< 1:2.54.1-.)
+Recommends: ca-certificates, patch, less, ssh-client
+Suggests: gettext-base, git-doc, git-email, git-gui, gitk, gitweb, git-cvs, git-svn
+Breaks: bash-completion (<< 1:1.90-1), cogito (<= 0.18.2+), dgit (<< 5.1~), git-buildpackage (<< 0.6.5), git-el (<< 1:2.32.0~rc2-1~), gitosis (<< 0.2+20090917-7), gitpkg (<< 0.15), guilt (<< 0.33), openssh-client (<< 1:6.8), stgit (<< 0.15), stgit-contrib (<< 0.15)
+Filename: pool/main/g/git/git_2.54.1-0emergy1_amd64.deb
+Size: 9748940
+MD5sum: d5ffa730459638fed00bd47cee2ec087
+SHA1: 4dab0dea667b868dd1be22dc58bff9877e25699d
+SHA256: 2323bb69c1f1bfb3ca37cc2f5499d9d95c19b508cb7c851a80185bbcfc98420b
+SHA512: 210638852563cea35b70460f0fa701b331b9a837d83bacd70ed0c73736eb39cf034d2a5b4014cdfb5d1607f0ea0484d585c732771e70da929235141933b0fc36
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides the git main components with minimal dependencies.
+ Additional functionality, e.g. a graphical user interface and revision
+ tree visualizer, tools for interoperating with other VCS's, or a web
+ interface, is provided as separate git* packages.
+

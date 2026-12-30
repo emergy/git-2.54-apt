@@ -1,0 +1,42 @@
+Package: git
+Format: 3.0 (quilt)
+Binary: git, git-man, git-doc, git-cvs, git-svn, git-email, git-gui, gitk, gitweb, git-all
+Architecture: any all
+Version: 1:2.54.1-0emergy1
+Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+Uploaders: Anders Kaseorg <andersk@mit.edu>
+Standards-Version: 4.7.2
+Build-Depends: libz-dev, gettext, libpcre2-dev | libpcre3-dev, libcurl4-gnutls-dev, libexpat1-dev, subversion, libsvn-perl, libyaml-perl, tcl, python3, libhttp-date-perl | libtime-parsedate-perl, libcgi-pm-perl, liberror-perl, libmailtools-perl, cvs, cvsps, libdbd-sqlite3-perl, unzip, libio-pty-perl, debhelper-compat (= 10), dh-exec (>= 0.7), dh-apache2, dpkg-dev (>= 1.16.2~)
+Build-Depends-Indep: asciidoc (>= 8.6.10), xmlto, docbook-xsl
+Homepage: https://git-scm.com/
+Vcs-Browser: https://repo.or.cz/w/git/debian.git/
+Vcs-Git: https://repo.or.cz/r/git/debian.git/
+Directory: pool/main/g/git
+Package-List:
+ git deb vcs optional arch=any
+ git-all deb vcs optional arch=all
+ git-cvs deb vcs optional arch=all
+ git-doc deb doc optional arch=all
+ git-email deb vcs optional arch=all
+ git-gui deb vcs optional arch=all
+ git-man deb doc optional arch=all
+ git-svn deb vcs optional arch=all
+ gitk deb vcs optional arch=all
+ gitweb deb vcs optional arch=all
+Files:
+ e22af217ecfd55adfbab1ff7f4f9b376 1757 git_2.54.1-0emergy1.dsc
+ eebd0d582bf71ecab3d18da5b0671775 8079532 git_2.54.1.orig.tar.xz
+ b4d3aa58b7e9093acdbb8e4792ba90af 832968 git_2.54.1-0emergy1.debian.tar.xz
+Checksums-Sha1:
+ 80c7da24d0628d02ec03bd075747032b2b2444ee 1757 git_2.54.1-0emergy1.dsc
+ 4c722d3591066e9bbcf7a52948a02ebf9b638fe8 8079532 git_2.54.1.orig.tar.xz
+ 7e13f71acb73f57aef054108fdf5b0e6906fe889 832968 git_2.54.1-0emergy1.debian.tar.xz
+Checksums-Sha256:
+ 94b3775e9d69b4844a2c1dec678ccf228502fb4cb222a0cfd405f769242e9d70 1757 git_2.54.1-0emergy1.dsc
+ ca988eb9af7d8770339df7cdc38106fec8244664ff886840767cb9be3ef0e16c 8079532 git_2.54.1.orig.tar.xz
+ 089a64381c5e91a47b404c407fb3e478e726fd470519a4e894a37161b174d4c6 832968 git_2.54.1-0emergy1.debian.tar.xz
+Checksums-Sha512:
+ 74e289deaec14d21a95d77c9eb899286020ca843bcf0611174bad5eb0fa1ac8c43fa4a2c2c7a3231d4a84c82ae379af0e128549e03b4c2a8f2057b39da6f45b4 1757 git_2.54.1-0emergy1.dsc
+ c82de7c836ffa9b1084fb1cfbb992a81b4ff5199443e5d5a91c49d718e1b7ab768dde21697a532d4f05aa18bee58150fc463130ce1cf86d4fde726519e4ca4fd 8079532 git_2.54.1.orig.tar.xz
+ 3199227afb57b0be2444d9b8115c3fff550a496c2a773e4143ffb1c6173363a4ce1c7c4568075258070ee8beacfa2adb7a20df5b62acae7ad909ba0bc2392013 832968 git_2.54.1-0emergy1.debian.tar.xz
+

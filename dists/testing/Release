@@ -1,0 +1,28 @@
+Valid-Until: Wed, 03 Feb 2027 13:24:38 +0000
+Architectures: amd64
+Codename: testing
+Components: main
+Date: Wed, 30 Dec 2026 13:24:38 +0000
+Label: emergy-git-2.54
+Origin: emergy-git-2.54
+Suite: testing
+MD5Sum:
+ 4eb47782110ca541b5d030e8e6b3a597             3182 main/binary-amd64/Packages
+ 8fd04a2afffcc2fbd9af18a15b98a6c3             1474 main/binary-amd64/Packages.gz
+ 043ed4a2c5afc2f0eaf11cc901b13c51             2524 main/source/Sources
+ 389b7f655135dc85d7f4a62588076671             1207 main/source/Sources.gz
+SHA1:
+ 42dde605d52d19f253926942674982febeb7ab77             3182 main/binary-amd64/Packages
+ 4ca54b408a56b61257ae25d6b2999e74bb272baf             1474 main/binary-amd64/Packages.gz
+ 084358d4d119dc2d97abfe01f55723f67df7d8b0             2524 main/source/Sources
+ c01e05c0f51671ec9b349be534f77b440d5a26ba             1207 main/source/Sources.gz
+SHA256:
+ 2ba9186c2cfea14806cd0dabdee49043bd5bb3d3319946c829caf96b1db59a9e             3182 main/binary-amd64/Packages
+ a4afa0216681906e4928d6adfdae9fa4652ddc03b59a7188cf7618f1f4337a35             1474 main/binary-amd64/Packages.gz
+ b6d0853a6a39d9d53f5667ff13f0abbb4246850925679ac913d580c8bfa3b8ea             2524 main/source/Sources
+ 0f6279956229d7bdba75a3ff9b33d0224bee454eea370e89a589e9d1f9564d00             1207 main/source/Sources.gz
+SHA512:
+ ca0771613dd725f0bd144ca2fb4e5594e1e21bbcd950db94781e2ffed95cd36561b7dc6f5da7b8e9284ebaea326fb20d20a31abc48c30a0c24df2969d5c3bca5             3182 main/binary-amd64/Packages
+ c50fb7fd0efde7f166bea65e7ceb6dd30e836c1fa83311a62381b61db38a37ae1f6c8343cab08ee89b60de8861ec1cef0ce9f3b3d240cc4bcff8a90534873990             1474 main/binary-amd64/Packages.gz
+ aba16bae70fb32fda6ba71eede3076bef5ca2d50ec4dd757c90b4dad243af7184768df86193d82e20451a5e3db2624ee46d120844613c811ad0b873e8133a94a             2524 main/source/Sources
+ fabc126c35c2be568dfe8bcd77f7ace0178b7340fe776d0b61cb7bde3231f964ec8d3a0976bef7e2f154930fdcc890b07620bf8c6dc488df8212f367162a9f1f             1207 main/source/Sources.gz
