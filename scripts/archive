@@ -15,10 +15,13 @@ for index in "$binary/Packages" "$source/Sources"; do
     test -s "$index"
     gzip -nc "$index" > "$index.gz"
 done
-# dpkg-scanpackages/apt-ftparchive включают все версии в pool.
+# Перед подписью сверяем версию обоих бинарных пакетов.
 for name in git git-man; do
     dpkg-deb -f pool/main/g/git/"${name}_${version#*:}_"*.deb Version | grep -Fx "$version" >/dev/null
 done
+index_dir=$(mktemp -d)
+trap 'rm -rf -- "$index_dir"' EXIT
+cp -r "$dist/main" "$index_dir/main"
 apt-ftparchive \
     -o APT::FTPArchive::Release::Origin=emergy-git-2.54 \
     -o APT::FTPArchive::Release::Label=emergy-git-2.54 \
@@ -26,9 +29,11 @@ apt-ftparchive \
     -o APT::FTPArchive::Release::Suite=testing \
     -o APT::FTPArchive::Release::Architectures=amd64 \
     -o APT::FTPArchive::Release::Components=main \
-    -o "APT::FTPArchive::Release::Valid-Until=$(LC_ALL=C date -Ru -d '+35 days')" \
-    release "$dist" > "$dist/Release.new"
-mv "$dist/Release.new" "$dist/Release"
+    release "$index_dir" > "$index_dir/metadata"
+{
+    printf 'Valid-Until: %s\n' "$(LC_ALL=C date -Ru -d '+35 days')"
+    cat "$index_dir/metadata"
+} > "$dist/Release"
 fingerprint=$(gpg --batch --show-keys --with-colons "$project/archive-key.asc" | awk -F: '$1=="fpr"{print $10;exit}')
 gpg --batch --yes --local-user "$fingerprint" --clearsign -o "$dist/InRelease" "$dist/Release"
 gpg --batch --yes --local-user "$fingerprint" --armor --detach-sign -o "$dist/Release.gpg" "$dist/Release"

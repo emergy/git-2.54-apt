@@ -48,7 +48,7 @@ mv ../changelog debian/changelog
 apt-get build-dep -y --no-install-recommends .
 DEB_BUILD_OPTIONS="parallel=${BUILD_JOBS:-4} nocheck terse" dpkg-buildpackage --no-sign -F -sa
 cd ..
-apt-get install -y --no-install-recommends ./git_"${version}"-0emergy"${revision}"_amd64.deb ./git-man_"${version}"-0emergy"${revision}"_all.deb
+apt-get install -y --allow-downgrades --no-install-recommends ./git_"${version}"-0emergy"${revision}"_amd64.deb ./git-man_"${version}"-0emergy"${revision}"_all.deb
 test "$(git --version)" = "git version $version"
 "$project/scripts/check-merge"
 mkdir -p /out/pool/main/g/git
