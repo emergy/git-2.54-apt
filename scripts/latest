@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+curl -fsSL --retry 3 https://www.kernel.org/pub/software/scm/git/ |
+    sed -nE 's/.*href="git-(2\.54\.[0-9]+)\.tar\.xz".*/\1/p' | sort -Vu | tail -1 | grep -E '^2\.54\.[0-9]+$'

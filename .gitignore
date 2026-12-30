@@ -1,0 +1,6 @@
+.tmp/
+.backups/
+.reports/
+.operation-manifests/
+out/
+site/

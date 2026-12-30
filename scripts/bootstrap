@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+case ${1-} in
+    --simulate) install=(apt-get -s) ;;
+    '') install=(sudo apt-get) ;;
+    *) echo 'Допустим один параметр --simulate' >&2; exit 2 ;;
+esac
+test "$#" -le 1
+test "$(dpkg --print-architecture)" = amd64
+project=$(cd "$(dirname "$0")/.." && pwd)
+fingerprint=$(gpg --batch --show-keys --with-colons "$project/archive-key.asc" | awk -F: '$1=="fpr"{print $10;exit}')
+test "$fingerprint" = EA79AC420E10220EF538DD1A507A3AB719B24B0D
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+mkdir -p "$tmp/lists/partial" "$tmp/sourceparts"
+cp "$project/archive-key.asc" "$tmp/key.asc"
+sed "s|/usr/share/keyrings/emergy-git-2.54.asc|$tmp/key.asc|" \
+    "$project/packaging/emergy-git-2.54.sources" > "$tmp/sourceparts/local.sources"
+opts=(-o "Dir::Etc::sourceparts=$tmp/sourceparts" -o Dir::Etc::sourcelist=/dev/null
+      -o "Dir::State::lists=$tmp/lists" -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache=)
+apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update
+available=$(apt-cache "${opts[@]}" madison git | awk '$NF=="Packages"{print $3}' | sort -Vu | tail -1)
+[[ $available =~ ^1:2\.54\.[0-9]+-0emergy[0-9]+$ ]]
+candidate=$(LC_ALL=C apt-cache policy git | awk '/Candidate:/{print $2}')
+if [[ $candidate != '(none)' ]] && dpkg --compare-versions "$candidate" ge "$available"; then
+    "${install[@]}" --no-remove install git git-man
+    exit
+fi
+for path in /etc/apt/sources.list.d/emergy-git-2.54.sources /etc/apt/preferences.d/emergy-git-2.54.pref \
+    /usr/share/keyrings/emergy-git-2.54.asc /usr/share/emergy-git-apt/emergy-git-2.54.{sources,pref}; do
+    if [[ -e $path || -L $path ]]; then
+        dpkg-query -S "$path" | grep -Fx "git: $path" >/dev/null || { echo "Путь уже занят: $path" >&2; exit 1; }
+    fi
+done
+cd "$tmp"
+apt-get "${opts[@]}" download "git=$available" "git-man=$available"
+"${install[@]}" --no-remove install ./*.deb

@@ -1,0 +1,6 @@
+Types: deb deb-src
+URIs: https://emergy.github.io/git-2.54-apt/
+Suites: testing
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/emergy-git-2.54.asc

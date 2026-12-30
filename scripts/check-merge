@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+dir=$(mktemp -d)
+trap 'rm -rf -- "$dir"' EXIT
+git -C "$dir" init -q
+git -C "$dir" -c user.name=Test -c user.email=test@example.invalid commit -qm base --allow-empty
+git -C "$dir" worktree add -q --detach "$dir/linked"
+for tree in "$dir" "$dir/linked"; do
+    (
+        cd "$tree"
+        export GIT_DIR="$(git rev-parse --absolute-git-dir)"
+        export GIT_WORK_TREE="$tree"
+        ours=$(echo ours | git hash-object -w --stdin)
+        base=$(echo base | git hash-object -w --stdin)
+        theirs=$(echo theirs | git hash-object -w --stdin)
+        test "$(git merge-file --ours --stdout --object-id "$ours" "$base" "$theirs")" = ours
+    )
+done

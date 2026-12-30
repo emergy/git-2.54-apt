@@ -1,0 +1,7 @@
+Package: git git-man
+Pin: release o=emergy-git-2.54
+Pin-Priority: 500
+
+Package: *
+Pin: release o=emergy-git-2.54
+Pin-Priority: -1

@@ -1,0 +1,57 @@
+#!/bin/bash
+# Выполняется в одноразовом контейнере Debian testing.
+set -euo pipefail
+version=${1:?}
+[[ $version =~ ^2\.54\.[0-9]+$ ]]
+project=$(cd "$(dirname "$0")/.." && pwd)
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y --no-install-recommends ca-certificates curl gnupg gpgv xz-utils dpkg-dev build-essential fakeroot
+mkdir -p /build /out
+cd /build
+base=https://www.kernel.org/pub/software/scm/git
+fetch() { curl --fail --location --silent --show-error --retry 3 "$@"; }
+fetch "$base/git-$version.tar.xz" -o "git_${version}.orig.tar.xz"
+fetch "$base/git-$version.tar.sign" -o upstream.sig
+gpg --batch --dearmor < "$project/packaging/git-release-key.asc" > upstream.gpg
+xz -dc "git_${version}.orig.tar.xz" | gpgv --keyring "$PWD/upstream.gpg" upstream.sig -
+tar xf "git_${version}.orig.tar.xz"
+cd "git-$version"
+archive=git_2.53.0-1.debian.tar.xz
+fetch "https://deb.debian.org/debian/pool/main/g/git/$archive" -o "../$archive" ||
+    fetch https://snapshot.debian.org/file/3bc2fd706aabe38c9960629e360732bfb67f4871 -o "../$archive"
+echo "fa73e2990d9f4d24ade7fc1ac9ac838abd6070caf7d3a57a446dd6ad1f20e7a2  ../$archive" | sha256sum -c -
+tar xf "../$archive"
+# В /etc пакет устанавливает ссылки. dpkg удаляет их также при обычном remove.
+install -d debian/emergy-apt
+cp "$project"/packaging/emergy-git-2.54.{sources,pref} debian/emergy-apt/
+cp "$project/archive-key.asc" debian/emergy-apt/emergy-git-2.54.asc
+cat >> debian/git.install <<'FILES'
+debian/emergy-apt/emergy-git-2.54.sources usr/share/emergy-git-apt
+debian/emergy-apt/emergy-git-2.54.pref usr/share/emergy-git-apt
+debian/emergy-apt/emergy-git-2.54.asc usr/share/keyrings
+FILES
+cat >> debian/git.links <<'LINKS'
+usr/share/emergy-git-apt/emergy-git-2.54.sources etc/apt/sources.list.d/emergy-git-2.54.sources
+usr/share/emergy-git-apt/emergy-git-2.54.pref etc/apt/preferences.d/emergy-git-2.54.pref
+LINKS
+revision=$(cat "$project/revision")
+[[ $revision =~ ^[1-9][0-9]*$ ]]
+release="1:$version-0emergy$revision"
+{
+    printf 'git (%s) testing; urgency=medium\n\n' "$release"
+    printf '  * Package the upstream Git %s release for Debian testing.\n\n' "$version"
+    printf ' -- emergy <emergy@users.noreply.github.com>  %s\n\n' "$(LC_ALL=C date -Ru -r GIT-VERSION-GEN)"
+    cat debian/changelog
+} > ../changelog
+mv ../changelog debian/changelog
+apt-get build-dep -y --no-install-recommends .
+DEB_BUILD_OPTIONS="parallel=${BUILD_JOBS:-4} nocheck terse" dpkg-buildpackage --no-sign -F -sa
+cd ..
+apt-get install -y --no-install-recommends ./git_"${version}"-0emergy"${revision}"_amd64.deb ./git-man_"${version}"-0emergy"${revision}"_all.deb
+test "$(git --version)" = "git version $version"
+"$project/scripts/check-merge"
+mkdir -p /out/pool/main/g/git
+cp git_"$version".orig.tar.xz git_"$version"-0emergy"$revision".{debian.tar.xz,dsc} \
+   git_"$version"-0emergy"${revision}"_amd64.deb git-man_"$version"-0emergy"${revision}"_all.deb /out/pool/main/g/git/
+printf '%s\n' "$release" > /out/version

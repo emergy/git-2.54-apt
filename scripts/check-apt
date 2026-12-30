@@ -1,0 +1,37 @@
+#!/bin/bash
+# Тест в одноразовом контейнере Debian с опубликованной структурой архива.
+set -euo pipefail
+source=/etc/apt/sources.list.d/emergy-git-2.54.sources
+pref=/etc/apt/preferences.d/emergy-git-2.54.pref
+key=/usr/share/keyrings/emergy-git-2.54.asc
+owned=("$source" "$pref" "$key" /usr/share/emergy-git-apt/emergy-git-2.54.{sources,pref})
+apt-get -o APT::Update::Error-Mode=any update -qq
+official=$(apt-cache policy git | awk '/Candidate:/{print $2}')
+# Только для первого получения пакета. Новые файлы в /etc появятся через dpkg.
+mkdir -p /tmp/bootstrap
+sed -e 's|https://emergy.github.io/git-2.54-apt/|file:/archive|' \
+    -e "s|$key|/project/archive-key.asc|" /project/packaging/emergy-git-2.54.sources > /tmp/bootstrap/local.sources
+apt_options=(-o Dir::Etc::sourceparts=/tmp/bootstrap -o Dir::Etc::sourcelist=/dev/null -o APT::Get::List-Cleanup=0)
+apt-get "${apt_options[@]}" -o APT::Update::Error-Mode=any update -qq
+version=$(cat /archive/version)
+mkdir -p /tmp/packages
+cd /tmp/packages
+apt-get "${apt_options[@]}" download "git=$version" "git-man=$version"
+install_custom() {
+    apt-get -y --allow-downgrades --no-install-recommends install ./*.deb
+    test -L "$source" && test -L "$pref"
+    cmp "$source" /project/packaging/emergy-git-2.54.sources
+    cmp "$pref" /project/packaging/emergy-git-2.54.pref
+    cmp "$key" /project/archive-key.asc
+    for path in "${owned[@]}"; do dpkg-query -S "$path" | grep -F "git: $path"; done
+    /project/scripts/check-merge
+}
+check_removed() {
+    for path in "${owned[@]}"; do test ! -e "$path" && test ! -L "$path" || exit 1; done
+}
+install_custom
+apt-get remove -y git
+check_removed
+install_custom
+apt-get -y --allow-downgrades --no-install-recommends install "git=$official" "git-man=$official"
+check_removed
