@@ -1,11 +1,11 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Valid-Until: Wed, 03 Feb 2027 13:25:38 +0000
+Valid-Until: Fri, 05 Feb 2027 04:26:08 +0000
 Architectures: amd64
 Codename: testing
 Components: main
-Date: Wed, 30 Dec 2026 13:25:38 +0000
+Date: Fri, 01 Jan 2027 04:26:08 +0000
 Label: emergy-git-2.54
 Origin: emergy-git-2.54
 Suite: testing
@@ -31,8 +31,8 @@ SHA512:
  fabc126c35c2be568dfe8bcd77f7ace0178b7340fe776d0b61cb7bde3231f964ec8d3a0976bef7e2f154930fdcc890b07620bf8c6dc488df8212f367162a9f1f             1207 main/source/Sources.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTqeaxCDhAiDvU43RpQejq3GbJLDQUCazUGUgAKCRBQejq3GbJL
-DUAZAP9bAF8kVzS1m1pqhchinLi7VXYrlKpUYv4sTCG62lkZfgD/UgzBXAbnlrxK
-DGQMVCFXM1NebfAc/xDLa7f/mPTr6go=
-=/DaS
+iHUEARYKAB0WIQTqeaxCDhAiDvU43RpQejq3GbJLDQUCazcq4AAKCRBQejq3GbJL
+DSXsAQDSwktMsi5yMO9cJDB6xPqLYJyx4OfU05Z4+TD696RmNAEAwbo7sAo8A1ZA
+lr4+M2O8HOCNKcK91HKBoVUfTlBFPAQ=
+=btUk
 -----END PGP SIGNATURE-----
